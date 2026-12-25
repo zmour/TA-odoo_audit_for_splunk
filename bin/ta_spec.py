@@ -1,0 +1,28 @@
+"""API description of this add-on, read by ta_core."""
+ADDON = "TA-odoo_audit_for_splunk"
+ROOT = "ta_odoo_audit_for_splunk"
+STREAMS = {'odoo_audit_logins': {'sourcetype': 'odoo:login',
+                       'spec': {'handler': 'odoo',
+                                'model': 'res.users.log',
+                                'fields': ['create_date', 'create_uid'],
+                                'url': '{url}/jsonrpc',
+                                'time': 'create_date'}},
+ 'odoo_audit_changes': {'sourcetype': 'odoo:change',
+                        'spec': {'handler': 'odoo',
+                                 'model': 'mail.message',
+                                 'fields': ['date',
+                                            'model',
+                                            'res_id',
+                                            'record_name',
+                                            'message_type',
+                                            'author_id',
+                                            'email_from',
+                                            'subtype_id'],
+                                 'url': '{url}/jsonrpc',
+                                 'time': 'date'}},
+ 'odoo_audit_server': {'sourcetype': 'odoo:server',
+                       'spec': {'handler': 'odoo',
+                                'model': 'ir.logging',
+                                'fields': ['create_date', 'name', 'level', 'message', 'path', 'func'],
+                                'url': '{url}/jsonrpc',
+                                'time': 'create_date'}}}
